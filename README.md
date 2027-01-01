@@ -9,7 +9,7 @@ Ragdoll Rumble is a free, portrait, slapstick physics arcade game for phones: gr
 
 **Fling it. Smash it. Collect all 100!** Spend your loot on upgrades, arenas, 12 original "Blocky Legend" dummies and a 100-object collection.
 
-- **Play in the browser:** PLAY_LINK_PLACEHOLDER
+- **Play in the browser:** [**Play Ragdoll Rumble in your browser**](https://f.ondev.store/barroonn/ragdoll-rumble/blob/d3cb029378211d5d2f83fe55f3b12478356581b8/)
 - **No ads. No in-app purchases. No accounts. No trackers.** Fully playable
   offline after the first load — on a phone, use "Add to Home Screen" to install it.
 - Built as a zero-dependency PWA: vanilla ES modules + Canvas 2D, DOM overlays,
