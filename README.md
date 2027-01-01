@@ -9,7 +9,7 @@
 
 **Fling it. Smash it. Collect all 100!** Spend your loot on upgrades, arenas, 12 original "Blocky Legend" dummies and a 100-object collection.
 
-- **Play in the browser:** [**Play 2D Ragdoll Playground in your browser**](https://f.ondev.store/barroonn/2d-ragdoll-playground/blob/d3cb029378211d5d2f83fe55f3b12478356581b8/)
+- **Play in the browser:** [**Play 2D Ragdoll Playground in your browser**](https://f.ondev.store/barroonn/2d-ragdoll-playground/blob/eee77b6325d3e1ae97966a5a70b5c07f25d70f0f/)
 - **No ads. No in-app purchases. No accounts. No trackers.** Fully playable
   offline after the first load — on a phone, use "Add to Home Screen" to install it.
 - Built as a zero-dependency PWA: vanilla ES modules + Canvas 2D, DOM overlays,
