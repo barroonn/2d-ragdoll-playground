@@ -1,0 +1,12 @@
+{
+  "name": "ragdoll-rumble",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ragdoll Rumble - a mobile ragdoll fling-and-smash arcade game",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "sync": "node tools/sync-emoji.js",
+    "test": "node tests/smoke.mjs"
+  }
+}

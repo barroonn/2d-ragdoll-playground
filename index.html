@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Ragdoll Rumble — Fling &amp; Smash Arcade</title>
+  <meta name="description" content="Fling the ragdoll, smash it with 100 wild objects, chain combos and unlock blocky legends. A slapstick physics arcade!">
+  <meta name="theme-color" content="#0b1024">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ragdoll Rumble">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <canvas id="game" aria-label="Ragdoll Rumble playfield"></canvas>
+
+  <!-- ══════════════ HUD ══════════════ -->
+  <div class="hud" id="hud">
+    <header class="hud-top">
+      <div class="pill level-pill" id="levelPill" title="Level progress">
+        <div class="lvl-badge"><span class="lvl-num" id="lvlNum">1</span><span class="lvl-star">LV</span></div>
+        <div class="lvl-info">
+          <span class="lvl-title" id="lvlTitle">Ragdoll Rookie</span>
+          <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+        </div>
+      </div>
+      <div class="pill coin-pill" id="coinPill" aria-label="Coin balance">
+        <img src="assets/emoji/ui_coin.svg" alt="" draggable="false">
+        <span id="coinCount">500</span>
+      </div>
+      <button class="icon-btn gift-btn" id="btnGift" aria-label="Daily bonus">
+        <img src="assets/emoji/ui_gift.svg" alt="" draggable="false"><i class="dot" id="giftDot" hidden></i>
+      </button>
+      <button class="icon-btn" id="btnSettings" aria-label="Settings">
+        <img src="assets/emoji/ui_gear.svg" alt="" draggable="false">
+      </button>
+    </header>
+
+    <div class="hud-sub">
+      <button class="mission-chip" id="missionChip">
+        <img src="assets/emoji/ui_flag.svg" alt="" draggable="false">
+        <div class="mc-text">
+          <span class="mc-label" id="missionChipLabel">Daily Missions</span>
+          <div class="mc-track"><div class="mc-fill" id="missionChipFill"></div></div>
+        </div>
+        <span class="mc-count" id="missionChipCount">0/3</span>
+      </button>
+      <button class="combo-ribbon" id="comboRibbon" hidden>
+        <span class="combo-txt" id="comboText">COMBO ×3</span>
+        <i class="combo-bar" id="comboBar"></i>
+      </button>
+    </div>
+
+    <div class="ko-banner" id="koBanner" hidden>
+      <span class="ko-title">KNOCKOUT!</span>
+      <span class="ko-sub" id="koBonus">+120 coins</span>
+    </div>
+    <div class="level-banner" id="levelBanner" hidden>
+      <span class="lb-tag">LEVEL UP!</span>
+      <span class="lb-title" id="levelBannerTitle">Lv 2 · Dummy Flinger</span>
+      <span class="lb-sub" id="levelBannerSub">+120 bonus coins</span>
+    </div>
+
+    <div class="hint" id="hint">
+      <div class="hint-hand"><img src="assets/emoji/ui_arrow.svg" alt="" draggable="false"></div>
+      <div class="hint-text"><b>Grab the dummy</b><span>Drag &amp; whip it to fling!</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BOTTOM DOCK ══════════════ -->
+  <div class="hud-bottom" id="hudBottom">
+    <div class="buff-chips" id="buffChips"></div>
+    <div class="dock-row utility-row">
+      <button class="utility-btn mega" id="btnMega">
+        <img src="assets/emoji/ui_rocket.svg" alt="" draggable="false">
+        <span class="ub-text"><b>MEGA FLING</b><i>Whip sky-high!</i></span>
+        <span class="ub-cd" id="megaCd"></span>
+      </button>
+      <button class="utility-btn fresh" id="btnFresh">
+        <img src="assets/emoji/ui_reset.svg" alt="" draggable="false">
+        <span class="ub-text"><b>FRESH DUMMY</b><i>Reset the arena</i></span>
+      </button>
+    </div>
+
+    <div class="dock-row slots-row">
+      <button class="slot" data-slot="0"><span class="slot-num">1</span><img alt="" draggable="false"><span class="slot-name"></span></button>
+      <button class="slot" data-slot="1"><span class="slot-num">2</span><img alt="" draggable="false"><span class="slot-name"></span></button>
+      <button class="slot" data-slot="2"><span class="slot-num">3</span><img alt="" draggable="false"><span class="slot-name"></span></button>
+      <div class="slot-info">
+        <span class="si-label">NOW EQUIPPED</span>
+        <b id="slotName">Bowling Ball</b>
+        <span class="si-rarity" id="slotRarity">Common</span>
+      </div>
+    </div>
+
+    <div class="dock-row action-row">
+      <button class="collection-btn" id="btnCollection">
+        <div class="cb-icon"><img src="assets/emoji/ui_gift.svg" alt="" draggable="false"><i class="cb-dot" id="crateDot" hidden></i></div>
+        <div class="cb-text"><b>COLLECTION</b><span id="collectionCount">3 / 100</span></div>
+      </button>
+      <button class="smash-btn" id="btnSmash">
+        <span class="smash-glow"></span>
+        <img class="smash-ico" src="assets/emoji/ui_smash.svg" alt="" draggable="false">
+        <span class="smash-text"><b>SMASH!</b><i id="smashSub">Bowling Ball</i></span>
+        <span class="smash-cd" id="smashCd"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- ══════════════ TUTORIAL ══════════════ -->
+  <div class="overlay tutorial" id="tutorial" hidden>
+    <div class="tut-card">
+      <div class="tut-logo">
+        <img src="assets/emoji/ui_burst.svg" alt="">
+        <div><span class="tut-kicker">SLAPSTICK PHYSICS ARCADE</span><h1>RAGDOLL<br><em>RUMBLE</em></h1></div>
+      </div>
+      <div class="tut-steps">
+        <div class="tut-step">
+          <div class="ts-ico grab"><img src="assets/emoji/ui_target.svg" alt=""></div>
+          <div><b>Grab &amp; Fling</b><span>Drag the dummy around and whip it at the arena to wake it up.</span></div>
+        </div>
+        <div class="tut-step">
+          <div class="ts-ico smash"><img src="assets/emoji/ui_smash.svg" alt=""></div>
+          <div><b>Smash It!</b><span>Tap <strong>SMASH</strong> to drop, launch or unleash your equipped objects.</span></div>
+        </div>
+        <div class="tut-step">
+          <div class="ts-ico coin"><img src="assets/emoji/ui_coin.svg" alt=""></div>
+          <div><b>Earn &amp; Unlock</b><span>Every bonk pays coins. Chain combos, score KOs and collect all 100 objects!</span></div>
+        </div>
+      </div>
+      <button class="btn-primary big" id="btnStart">LET'S FLING!</button>
+      <p class="tut-note">Cartoon slapstick only — no gore, just goofy physics.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ SHEET (COLLECTION) ══════════════ -->
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" hidden aria-label="Collection menu">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <div class="sheet-title-wrap">
+        <h2 id="sheetTitle">Collection</h2>
+        <span class="sheet-coins"><img src="assets/emoji/ui_coin.svg" alt=""><b id="sheetCoins">500</b></span>
+      </div>
+      <button class="icon-btn close-btn" id="sheetClose" aria-label="Close"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="tabs" id="sheetTabs">
+      <button class="tab active" data-tab="objects"><img src="assets/emoji/ui_gift.svg" alt=""><span>Objects</span></button>
+      <button class="tab" data-tab="ragdolls"><img src="assets/emoji/ui_crown.svg" alt=""><span>Dummies</span></button>
+      <button class="tab" data-tab="upgrades"><img src="assets/emoji/ui_rocket.svg" alt=""><span>Upgrades</span></button>
+      <button class="tab" data-tab="arenas"><img src="assets/emoji/ui_arena_factory.svg" alt=""><span>Arenas</span></button>
+      <button class="tab" data-tab="missions"><img src="assets/emoji/ui_flag.svg" alt=""><span>Missions</span></button>
+    </nav>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+
+  <!-- ══════════════ OBJECT DETAIL MODAL ══════════════ -->
+  <div class="overlay modal" id="detailModal" hidden>
+    <div class="modal-card detail-card" id="detailCard"></div>
+  </div>
+
+  <!-- ══════════════ CRATE MODAL ══════════════ -->
+  <div class="overlay modal" id="crateModal" hidden>
+    <div class="modal-card crate-card" id="crateCard"></div>
+  </div>
+
+  <!-- ══════════════ DAILY MODAL ══════════════ -->
+  <div class="overlay modal" id="dailyModal" hidden>
+    <div class="modal-card daily-card" id="dailyCard"></div>
+  </div>
+
+  <!-- ══════════════ SETTINGS MODAL ══════════════ -->
+  <div class="overlay modal" id="settingsModal" hidden>
+    <div class="modal-card settings-card">
+      <div class="modal-head">
+        <h3>Settings</h3>
+        <button class="icon-btn close-btn" data-close="settingsModal" aria-label="Close"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="setting-row">
+        <div><b>Sound Effects</b><span>Bonks, booms and coin dings</span></div>
+        <button class="toggle" id="toggleSound" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="setting-row">
+        <div><b>Vibration</b><span>Little buzz on big hits (supported phones)</span></div>
+        <button class="toggle" id="toggleHaptics" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="setting-row danger">
+        <div><b>Reset Progress</b><span>Erase coins, unlocks and levels</span></div>
+        <button class="btn-ghost small" id="btnResetAsk">RESET</button>
+      </div>
+      <div class="reset-confirm" id="resetConfirm" hidden>
+        <p>Really wipe everything and start fresh?</p>
+        <div class="row-gap"><button class="btn-ghost small" id="btnResetCancel">Cancel</button><button class="btn-danger small" id="btnResetConfirm">Yes, reset</button></div>
+      </div>
+      <div class="credits">
+        <h4>About &amp; Credits</h4>
+        <p>Ragdoll Rumble v1.0 · Made with vanilla JavaScript and Canvas. Playable offline. No ads, no trackers, no in-app purchases.</p>
+        <p>Icons: <b>Twemoji</b> graphics v15 (© Twitter, Inc and other contributors, CC-BY 4.0 — github.com/jdecked/twemoji). Original artwork: Anvil, Wrecking Ball, dummies, arenas and app icon. Fonts: <b>Lilita One</b> and <b>Nunito</b> (SIL Open Font License 1.1).</p>
+        <p>Privacy: your progress is stored only on this device. We collect nothing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ LOADING ══════════════ -->
+  <div class="overlay loading" id="loading">
+    <div class="load-box">
+      <img src="assets/emoji/ui_burst.svg" alt="">
+      <h1>RAGDOLL <em>RUMBLE</em></h1>
+      <div class="load-track"><i id="loadFill"></i></div>
+      <span id="loadText">Warming up the crash-test lab…</span>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

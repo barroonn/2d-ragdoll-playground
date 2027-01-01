@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#2c3f96"/>
+      <stop offset="55%" stop-color="#151f52"/>
+      <stop offset="100%" stop-color="#080c20"/>
+    </radialGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe36b"/>
+      <stop offset="55%" stop-color="#ffb02e"/>
+      <stop offset="100%" stop-color="#f07a0c"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="100%" stop-color="#ffb52e"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57c7ff"/>
+      <stop offset="100%" stop-color="#1f74d6"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5fb8"/>
+      <stop offset="100%" stop-color="#27367e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g opacity=".08" fill="#fff">
+    <path d="M-40 420 L420 -40 L520 60 L60 520 Z"/>
+    <path d="M120 560 L580 100 L620 140 L160 600 Z"/>
+  </g>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="206" fill="none" stroke="rgba(255,196,61,.2)" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round"/>
+
+  <!-- starburst -->
+  <g filter="url(#shadow)">
+    <path fill="url(#star)" stroke="#fff3c4" stroke-width="6" stroke-linejoin="round"
+      d="M256 34 L289 144 L367 62 L351 178 L467 140 L377 222 L486 266 L376 292 L458 382 L352 348 L344 462 L268 380 L222 484 L206 372 L104 438 L150 334 L40 300 L146 258 L62 172 L172 196 L152 84 L232 154 Z"/>
+    <path fill="none" stroke="rgba(255,255,255,.5)" stroke-width="5" stroke-linecap="round" opacity=".8"
+      d="M256 70 L280 150 M344 96 L334 176 M440 160 L370 216 M430 300 L360 290 M402 392 L346 344 M310 436 L280 366 M180 436 L204 368 M92 400 L164 342 M66 230 L152 252 M116 122 L178 190"/>
+  </g>
+
+  <!-- crash-test dummy (blocky legend style) -->
+  <g transform="rotate(-9 256 286)" filter="url(#shadow)">
+    <!-- legs -->
+    <rect x="204" y="384" width="44" height="74" rx="12" fill="url(#pants)" stroke="#131c48" stroke-width="7"/>
+    <rect x="264" y="384" width="44" height="74" rx="12" fill="url(#pants)" stroke="#131c48" stroke-width="7"/>
+    <rect x="194" y="442" width="64" height="34" rx="13" fill="#f4f7ff" stroke="#131c48" stroke-width="7"/>
+    <rect x="254" y="442" width="64" height="34" rx="13" fill="#f4f7ff" stroke="#131c48" stroke-width="7"/>
+    <!-- torso -->
+    <rect x="186" y="290" width="140" height="122" rx="24" fill="url(#shirt)" stroke="#10255e" stroke-width="8"/>
+    <rect x="212" y="290" width="20" height="118" fill="#ffc43d" stroke="#10255e" stroke-width="6"/>
+    <rect x="280" y="290" width="20" height="118" fill="#ffc43d" stroke="#10255e" stroke-width="6"/>
+    <circle cx="222" cy="336" r="6" fill="#10255e"/>
+    <circle cx="290" cy="336" r="6" fill="#10255e"/>
+    <rect x="228" y="356" width="56" height="34" rx="8" fill="#e8f3ff" stroke="#10255e" stroke-width="5"/>
+    <path d="M240 373 L272 373" stroke="#ff4d6d" stroke-width="6" stroke-linecap="round"/>
+    <!-- arms flung up -->
+    <rect x="120" y="262" width="34" height="96" rx="15" fill="url(#skin)" stroke="#7a3f00" stroke-width="7" transform="rotate(34 137 300)"/>
+    <rect x="358" y="262" width="34" height="96" rx="15" fill="url(#skin)" stroke="#7a3f00" stroke-width="7" transform="rotate(-38 375 300)"/>
+    <!-- head -->
+    <rect x="184" y="142" width="144" height="136" rx="24" fill="url(#skin)" stroke="#7a3f00" stroke-width="8"/>
+    <!-- bandage -->
+    <g transform="rotate(38 304 162)">
+      <rect x="276" y="146" width="58" height="22" rx="8" fill="#fff4d6" stroke="#b08a3c" stroke-width="4"/>
+      <rect x="294" y="146" width="22" height="22" fill="#f5deb0"/>
+    </g>
+    <!-- eyes -->
+    <rect x="210" y="182" width="30" height="34" rx="8" fill="#1b1430"/>
+    <rect x="272" y="182" width="30" height="34" rx="8" fill="#1b1430"/>
+    <rect x="216" y="188" width="10" height="10" rx="3" fill="#fff"/>
+    <rect x="278" y="188" width="10" height="10" rx="3" fill="#fff"/>
+    <!-- cheeks -->
+    <circle cx="202" cy="232" r="11" fill="#ff6b5e" opacity=".55"/>
+    <circle cx="310" cy="232" r="11" fill="#ff6b5e" opacity=".55"/>
+    <!-- mouth -->
+    <rect x="228" y="226" width="56" height="32" rx="13" fill="#4a1414" stroke="#2b0a0a" stroke-width="6"/>
+    <rect x="240" y="246" width="32" height="10" rx="5" fill="#ff6b8a"/>
+  </g>
+
+  <!-- impact stars -->
+  <g fill="#fff">
+    <path d="M104 142 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" opacity=".95"/>
+    <path d="M414 128 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z" fill="#7fe6ff"/>
+    <path d="M430 366 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" opacity=".9"/>
+    <path d="M92 338 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ff7a9c"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85">
+    <path d="M76 236 L40 222"/>
+    <path d="M86 198 L56 168"/>
+    <path d="M436 232 L472 218"/>
+  </g>
+</svg>

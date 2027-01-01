@@ -1,0 +1,2 @@
+Emoji artwork in assets/emoji is from Twemoji (https://github.com/jdecked/twemoji), licensed CC-BY 4.0.
+Custom icons in assets/custom are original to Ragdoll Rumble.
