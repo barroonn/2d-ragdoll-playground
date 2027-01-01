@@ -1,4 +1,4 @@
-// Ragdoll Rumble — end-to-end smoke test (Playwright + bundled static server).
+// 2D Ragdoll Playground — end-to-end smoke test (Playwright + bundled static server).
 // Run: npm test      (needs: npm i -D playwright && npx playwright install chromium)
 // Optional env: PLAYWRIGHT_MODULE=/abs/path/to/playwright/index.mjs, SMOKE_HEADFUL=1
 import { spawn } from 'node:child_process';

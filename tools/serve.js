@@ -1,4 +1,4 @@
-// Tiny zero-dependency static file server for Ragdoll Rumble.
+// Tiny zero-dependency static file server for 2D Ragdoll Playground.
 // Usage: npm start   (PORT=8080 by default; binds 0.0.0.0 so phones on the same Wi-Fi can connect)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -83,7 +83,7 @@ server.listen(PORT, HOST, () => {
       if (ni.family === 'IPv4' && !ni.internal) urls.push(`http://${ni.address}:${PORT}`);
     }
   }
-  console.log('\n  RAGDOLL RUMBLE — local server running\n');
+  console.log('\n  2D RAGDOLL PLAYGROUND — local server running\n');
   console.log('  On this device:   ' + urls[0]);
   if (urls[1]) console.log('  On your phone:    ' + urls.slice(1).join('   ') + '   (same Wi-Fi)');
   console.log('\n  Press Ctrl+C to stop.\n');

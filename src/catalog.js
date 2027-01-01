@@ -1,4 +1,4 @@
-// Ragdoll Rumble — game catalog: 100 objects, 12 ragdolls, 6 arenas, upgrades & missions.
+// 2D Ragdoll Playground — game catalog: 100 objects, 12 ragdolls, 6 arenas, upgrades & missions.
 
 export const RARITY = {
   common:    { name: 'Common',    color: '#9fb2cc', glow: 'rgba(159,178,204,.45)' },
@@ -336,7 +336,7 @@ export const LEVEL_TITLES = [
   'Ragdoll Wrangler', 'Bonk Boss', 'Mayhem Manager', 'Crash Connoisseur', 'Fling Master',
   'Ouch Overlord', 'Ragdoll Rockstar', 'Grandmaster Flung', 'Duke of Damage', 'Baron of Bonk',
   'Chaos Architect', 'Legend of the Lab', 'Supreme Slammer', 'Ragdoll Royalty', 'The Grand Flung',
-  'Mythic Menace', 'Reality Bender', 'Cosmic Crash King', 'Eternal Ouch', 'Ragdoll Rumble Legend',
+  'Mythic Menace', 'Reality Bender', 'Cosmic Crash King', 'Eternal Ouch', 'Ragdoll Playground Legend',
 ];
 
 export function xpNeeded(level) { return Math.round(70 * Math.pow(level, 1.25) + 30); }

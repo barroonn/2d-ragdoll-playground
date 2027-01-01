@@ -1,4 +1,4 @@
-# Store Submission Checklist — Ragdoll Rumble 1.0.0
+# Store Submission Checklist — 2D Ragdoll Playground 1.0.0
 
 This file separates **what is already done and verified in this package** from
 **what only you can do** (accounts, signing, hosting, native packaging, and the
@@ -46,7 +46,7 @@ this file.
 | Native iOS package | Xcode + macOS + signing certificate required | A Mac with Xcode; see §4 |
 | Public hosting of the PWA + privacy policy URL | Needs your domain / GitHub Pages / omgithub account | HTTPS host — see §5 |
 | Support email / developer name in policy | Must be a real reachable contact | Edit `store/privacy-policy.md` placeholders |
-| "Ragdoll Rumble" name clearance | Not a legal clearance service | Quick trademark search (USPTO/EUIPO/UKIPO) + store name search |
+| "2D Ragdoll Playground" name clearance | Not a legal clearance service | Quick trademark search (USPTO/EUIPO/UKIPO) + store name search |
 | Real-device QA | Only automated Chromium testing was done here | See §7 manual pass on 2–3 real phones |
 
 > The game itself is finished and runs; these are distribution steps.
@@ -66,13 +66,13 @@ bubblewrap init --manifest https://YOUR-DOMAIN/manifest.webmanifest
 bubblewrap build
 ```
 
-- Bubblewrap will ask for the package id (suggest `com.YOURNAME.ragdollrumble`),
+- Bubblewrap will ask for the package id (suggest `com.YOURNAME.ragdollplayground`),
   app name, signing key (let it generate one, **back it up**) and display mode.
 - Publish `assetlinks.json` at `https://YOUR-DOMAIN/.well-known/assetlinks.json`
   with the SHA-256 fingerprint from the generated keystore so the app opens
   full-screen without an address bar. (The manifest `id`, `start_url` and
   `scope` are all `./`, which works for root or sub-path hosting, e.g.
-  `https://YOURNAME.github.io/ragdoll-rumble/`.)
+  `https://YOURNAME.github.io/2d-ragdoll-playground/`.)
 - Upload the resulting `.aab` to Play Console → Internal testing first.
 
 ### Option B — Capacitor (self-contained WebView app, works fully offline, no hosting needed)
@@ -84,7 +84,7 @@ Stage only the runtime files into `www/` (do **not** ship `tests/`, `store/`,
 mkdir -p www && cp -r index.html styles.css manifest.webmanifest sw.js src assets www/
 # optional: drop sw.js registration for the native shell, or leave it — WebView serves https://localhost
 npm i -D @capacitor/cli @capacitor/core @capacitor/android
-npx cap init "Ragdoll Rumble" com.YOURNAME.ragdollrumble --web-dir=www
+npx cap init "2D Ragdoll Playground" com.YOURNAME.ragdollplayground --web-dir=www
 npx cap add android
 npx cap sync android
 npx cap open android        # build → Generate Signed Bundle (.aab)
@@ -126,7 +126,7 @@ The App Store does not accept a web URL or PWA. You need:
 3. Portrait-only orientation, iPhone only (or iPhone + iPad — the layout is
    capped at 520 px wide on tablets and centres, which looks fine, see the
    1100×850 check).
-4. Bundle id (suggest `com.YOURNAME.ragdollrumble`), version 1.0.0, build 1.
+4. Bundle id (suggest `com.YOURNAME.ragdollplayground`), version 1.0.0, build 1.
 5. Archive → upload to App Store Connect → TestFlight → submit with the
    screenshots from `store/screenshots/shots/appstore-1320x2868/` (6.9-inch
    slot; use `appstore-1290x2796/` if the console only asks for 6.7-inch).
@@ -142,7 +142,7 @@ The App Store does not accept a web URL or PWA. You need:
   `node_modules/` — i.e. `index.html`, `styles.css`, `sw.js`,
   `manifest.webmanifest`, `src/`, `assets/`.
 - No server-side code, no database, no environment variables are needed.
-- Bump `VERSION` in `sw.js` (currently `rr-v1.0.0`) whenever you change cached
+- Bump `VERSION` in `sw.js` (currently `rdp-v1.0.0`) whenever you change cached
   core files so returning players get the update.
 - Host `store/privacy-policy.md` (rendered as HTML) at a public URL and paste it
   into both consoles.
@@ -152,7 +152,7 @@ The App Store does not accept a web URL or PWA. You need:
 ## 6. Console walkthrough (short form)
 
 ### Google Play Console
-1. Create app → name **Ragdoll Rumble**, default language English, **App**,
+1. Create app → name **2D Ragdoll Playground**, default language English, **App**,
    **Free**.
 2. **Store presence → Main store listing**: paste from `store/listing.md`; upload
    the 8 screenshots (1080×1920), the 1024×500 feature graphic and the 512×512
@@ -221,14 +221,14 @@ one:
 
 ## 8. Version bump checklist for future releases
 
-- [ ] `VERSION` in `sw.js` (e.g. `rr-v1.0.1`)
+- [ ] `VERSION` in `sw.js` (e.g. `rdp-v1.0.1`)
 - [ ] `version` in `package.json`
 - [ ] `manifest.webmanifest` description if features changed
 - [ ] `store/listing.md` → "What's new"
 - [ ] `store/privacy-policy.md` "Last updated" + `store/data-safety.md` if data
       handling changed
 - [ ] Update version string in `index.html` Settings → About & Credits
-      (`Ragdoll Rumble v1.0`)
+      (`2D Ragdoll Playground v1.0`)
 - [ ] Re-run `npm test` (expect `ALL 85 CHECKS PASSED`)
 - [ ] Re-run the screenshot generator if the UI changed
 

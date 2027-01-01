@@ -1,6 +1,6 @@
-# Credits & Licenses — Ragdoll Rumble
+# Credits & Licenses — 2D Ragdoll Playground
 
-Ragdoll Rumble is built from original code and artwork plus a small set of
+2D Ragdoll Playground is built from original code and artwork plus a small set of
 openly licensed assets listed below. Everything is bundled locally; the game
 loads nothing from third-party servers at runtime.
 

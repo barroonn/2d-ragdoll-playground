@@ -1,19 +1,19 @@
-# Privacy Policy — Ragdoll Rumble
+# Privacy Policy — 2D Ragdoll Playground
 
 **Last updated:** 1 January 2027
-**Applies to:** Ragdoll Rumble version 1.0.0 (mobile web / PWA build and any
+**Applies to:** 2D Ragdoll Playground version 1.0.0 (mobile web / PWA build and any
 native wrapper of the same build)
 
 ## The short version
 
-Ragdoll Rumble does not collect, transmit, sell, or share any personal data.
+2D Ragdoll Playground does not collect, transmit, sell, or share any personal data.
 It has no ads, no analytics, no trackers, no accounts, and no in-app purchases.
 Everything you do stays on your device.
 
 ## What the game stores on your device
 
 The game keeps a single save record in your browser's or web view's local storage
-under the key `ragdoll-rumble-save-v1`. It contains:
+under the key `2d-ragdoll-playground-save-v1`. It contains:
 
 - coins, XP, level, and upgrade levels
 - owned and equipped objects, dummies, the selected arena, and the selected slot

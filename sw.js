@@ -1,7 +1,7 @@
-/* Ragdoll Rumble service worker — offline-first cache for the app shell.
+/* 2D Ragdoll Playground service worker — offline-first cache for the app shell.
    Navigations: network first (fresh HTML when online), fall back to cached index.html.
    Same-origin assets: cache first, then network (and remember what we fetched). */
-const VERSION = 'rr-v1.0.0';
+const VERSION = 'rdp-v1.0.0';
 const CORE = `${VERSION}-core`;
 const RUNTIME = `${VERSION}-runtime`;
 

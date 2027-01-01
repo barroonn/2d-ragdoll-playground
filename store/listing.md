@@ -1,4 +1,4 @@
-# Ragdoll Rumble — Store Listing Copy
+# 2D Ragdoll Playground — Store Listing Copy
 
 Everything below is ready to paste into Google Play Console and App Store Connect.
 Character counts are noted where a store has a hard limit.
@@ -9,11 +9,11 @@ Character counts are noted where a store has a hard limit.
 
 | Field | Text | Limit |
 |---|---|---|
-| App name (both stores) | **Ragdoll Rumble** | Play 30 / Apple 30 |
+| App name (both stores) | **2D Ragdoll Playground** | Play 30 / Apple 30 |
 | Apple subtitle | **Fling, Smash & Collect 100** | Apple 30 |
 | Play short description | **Fling the ragdoll, smash it with 100 wild objects!** | Play 80 |
 
-> **Trademark note:** before submitting, check the name "Ragdoll Rumble" in your
+> **Trademark note:** before submitting, check the name "2D Ragdoll Playground" in your
 > territory's trademark database (e.g. USPTO TESS / EUIPO / WIPO Global Brand
 > Database) and on the stores for exact-name collisions. The listing copy
 > contains no third-party brands; "Blocky Legend" is an original in-game term.
@@ -25,7 +25,7 @@ Character counts are noted where a store has a hard limit.
 ```
 Fling it. Smash it. Collect all 100!
 
-Ragdoll Rumble is a slapstick physics arcade toy. Grab the wobbly dummy, whip it
+2D Ragdoll Playground is a slapstick physics arcade toy. Grab the wobbly dummy, whip it
 across the arena and let go — then rain chaos on it with anvils, TNT, bowling
 balls, angry geese, meteors, a T-Rex and 94 more wild objects.
 
@@ -52,7 +52,7 @@ Peak (icy, bouncy floor), Lava Lab, Orbit Station and Toy Factory. Each arena
 adds its own physics twist and a permanent coin bonus.
 
 UPGRADES & PROGRESSION
-Level up through 30 titles, from Ragdoll Rookie to Ragdoll Rumble Legend. Buy six
+Level up through 30 titles, from Ragdoll Rookie to Ragdoll Playground Legend. Buy six
 upgrade tracks (Fling Power, Ouch Factor, Coin Magnet, Combo Clock, Lucky Bonk,
 Quick Hands) up to 10 levels each. Complete three daily missions every day, keep
 a daily login streak, and claim collection milestones at 10, 25, 50, 75 and all
@@ -111,7 +111,7 @@ leave them clean.
 
 ## Google Play field copy
 
-- **App name:** Ragdoll Rumble
+- **App name:** 2D Ragdoll Playground
 - **Short description:** Fling the ragdoll, smash it with 100 wild objects!
 - **Full description:** same block as above (under 4 000 characters).
 - **App category:** Games → Arcade (or Casual). **Tags:** arcade, physics, sandbox, casual.

@@ -4,7 +4,7 @@ import {
   MILESTONES, LEVEL_TITLES, xpNeeded, upgradeCost,
 } from './catalog.js';
 
-const SAVE_KEY = 'ragdoll-rumble-save-v1';
+const SAVE_KEY = '2d-ragdoll-playground-save-v1';
 
 export const DEFAULT_STATS = {
   coinsEarned: 0, coinsSpent: 0, damageDealt: 0, kos: 0, maxCombo: 0, objectsUsed: 0,

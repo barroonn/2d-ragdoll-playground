@@ -24,7 +24,7 @@ IDs. None of these are accessed, collected, or shared.
 
 **Notes for the reviewer / declaration:**
 - Progress is stored only in local storage on the device
-  (`ragdoll-rumble-save-v1`). It is not transmitted off-device.
+  (`2d-ragdoll-playground-save-v1`). It is not transmitted off-device.
 - No third-party SDKs, no ad SDK, no analytics SDK are included.
 - The app contains no ads and no in-app purchases.
 

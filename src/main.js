@@ -1,4 +1,4 @@
-// Ragdoll Rumble — boot, input, HUD, shop UI and the frame loop.
+// 2D Ragdoll Playground — boot, input, HUD, shop UI and the frame loop.
 import { GameEngine } from './engine.js';
 import { Renderer } from './render.js';
 import { Sfx } from './audio.js';

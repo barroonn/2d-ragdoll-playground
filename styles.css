@@ -1,4 +1,4 @@
-/* Ragdoll Rumble — UI theme */
+/* 2D Ragdoll Playground — UI theme */
 @font-face {
   font-family: 'Lilita One';
   src: url('assets/fonts/lilita-one.woff2') format('woff2');
@@ -684,7 +684,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .overlay.loading.out { opacity: 0; visibility: hidden; pointer-events: none; }
 .load-box { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin: auto; }
 .load-box > img { width: 76px; height: 76px; animation: pulse 1.4s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(255, 170, 30, .5)); }
-.load-box h1 { font-family: var(--font-d); font-weight: 400; font-size: 34px; letter-spacing: 1px; line-height: 1; color: #fff; }
+.load-box h1 { font-family: var(--font-d); font-weight: 400; font-size: 38px; letter-spacing: 1px; line-height: .92; color: #fff; }
 .load-box h1 em { font-style: normal; color: var(--amber); }
 .load-track { width: 200px; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .12); overflow: hidden; }
 .load-track i { display: block; width: 0%; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ffb22e, #ffe066); transition: width .15s ease; }

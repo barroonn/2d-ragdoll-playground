@@ -1,4 +1,4 @@
-// Store screenshot generator for Ragdoll Rumble.
+// Store screenshot generator for 2D Ragdoll Playground.
 // Usage:  node tools/serve.js  (terminal 1, default http://localhost:8080)
 //         node tools/store-shots.mjs  (terminal 2; needs Playwright + Chromium)
 // Optional env: URL=http://localhost:8080/  PLAYWRIGHT_MODULE=/abs/path/to/playwright/index.mjs
@@ -83,7 +83,7 @@ async function session(name, viewport, dpr, order) {
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  await page.addInitScript(({ prof, key }) => { try { localStorage.setItem(key, JSON.stringify(prof)); } catch (e) { /* ignore */ } }, { prof: PROFILE, key: 'ragdoll-rumble-save-v1' });
+  await page.addInitScript(({ prof, key }) => { try { localStorage.setItem(key, JSON.stringify(prof)); } catch (e) { /* ignore */ } }, { prof: PROFILE, key: '2d-ragdoll-playground-save-v1' });
   await page.goto(URL, { waitUntil: 'load' });
   await page.waitForFunction(() => window.RR && document.querySelector('#loading')?.hidden === true, null, { timeout: 30000 });
   await page.waitForTimeout(700);
@@ -243,7 +243,7 @@ body{width:1024px;height:500px;overflow:hidden;font-family:'Nunito';color:#fff}
 .floor:after{content:'';position:absolute;left:0;right:0;bottom:54px;height:16px;background:repeating-linear-gradient(-45deg, #ffc43d 0 22px, #1c2342 22px 44px);opacity:.92}
 .copy{position:absolute;left:58px;top:64px;width:600px}
 .kicker{display:inline-block;font-weight:900;font-size:17px;letter-spacing:5px;color:#7fe0ff;margin-bottom:12px}
-h1{font-family:'Lilita One';font-weight:400;font-size:104px;line-height:.86;letter-spacing:1px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.45)}
+h1{font-family:'Lilita One';font-weight:400;font-size:90px;line-height:.86;letter-spacing:1px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.45)}
 h1 em{font-style:normal;display:block;color:#ffc43d;text-shadow:0 6px 0 #8a4a06, 0 14px 30px rgba(0,0,0,.45)}
 .tag{margin-top:18px;font-weight:900;font-size:23px;color:#e7eeff;letter-spacing:.3px}
 .tag b{color:#ffe066}
@@ -263,7 +263,7 @@ h1 em{font-style:normal;display:block;color:#ffc43d;text-shadow:0 6px 0 #8a4a06,
   <div class="floor"></div>
   <div class="copy">
     <span class="kicker">SLAPSTICK PHYSICS ARCADE</span>
-    <h1>RAGDOLL<em>RUMBLE</em></h1>
+    <h1>2D RAGDOLL<em>PLAYGROUND</em></h1>
     <div class="tag">Fling it. Smash it. <b>Collect all 100!</b></div>
     <div class="chips"><span class="chip"><img src="${img('assets/emoji/tnt.svg')}">100 wild objects</span><span class="chip"><img src="${img('assets/emoji/ui_crown.svg')}">12 blocky legends</span><span class="chip"><img src="${img('assets/emoji/ui_fire.svg')}">6 wild arenas</span></div>
   </div>
